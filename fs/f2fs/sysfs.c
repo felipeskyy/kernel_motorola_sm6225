@@ -370,9 +370,7 @@ static ssize_t f2fs_sbi_show(struct f2fs_attr *a,
 		return snprintf(buf, PAGE_SIZE, "%llu\n",
 			sbi->revoked_atomic_block);
 
-	ui = (unsigned int *)(ptr + a->offset);
-
-	return sprintf(buf, "%u\n", *ui);
+	return __sbi_show_value(a, sbi, buf, ptr + a->offset);
 }
 
 static ssize_t __sbi_store(struct f2fs_attr *a,
@@ -805,7 +803,8 @@ static struct f2fs_attr f2fs_attr_##_name = {			\
 #define F2FS_RO_ATTR(struct_type, struct_name, name, elname)	\
 	F2FS_ATTR_OFFSET(struct_type, name, 0444,		\
 		f2fs_sbi_show, NULL,				\
-		offsetof(struct struct_name, elname))
+		offsetof(struct struct_name, elname),	\
+		sizeof_field(struct struct_name, elname))
 
 #define F2FS_RW_ATTR(struct_type, struct_name, name, elname)	\
 	F2FS_ATTR_OFFSET(struct_type, name, 0644,		\
