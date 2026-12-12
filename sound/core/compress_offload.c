@@ -53,6 +53,8 @@
 #define COMPR_CODEC_CAPS_OVERFLOW
 #endif
 
+static DEFINE_MUTEX(device_mutex);
+
 struct snd_compr_file {
 	unsigned long caps;
 	struct snd_compr_stream stream;
